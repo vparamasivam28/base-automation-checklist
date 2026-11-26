@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /assessment
+Disallow: /results
+Disallow: /thank-you
+Disallow: /thankyoupage2
