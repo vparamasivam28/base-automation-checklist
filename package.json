@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build",
+    "postinstall": "node scripts/prepare-pdf.mjs",
+    "dev": "node scripts/prepare-pdf.mjs && vite --host 0.0.0.0",
+    "build": "node scripts/prepare-pdf.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --import tsx --test src/lib/*.test.ts",
     "check": "npm run test && npm run build"

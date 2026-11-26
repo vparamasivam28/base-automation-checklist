@@ -7,3 +7,5 @@ dist/
 .DS_Store
 coverage/
 tmp/
+/public/resources/base-d2c-automation-checklist.pdf
+/public/resources/base-d2c-automation-checklist.pdf.*.tmp

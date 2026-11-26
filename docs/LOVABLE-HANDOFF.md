@@ -4,7 +4,7 @@
 
 - **Development now:** [vparamasivam28/base-automation-checklist](https://github.com/vparamasivam28/base-automation-checklist).
 - **Hosting later:** Lovable.
-- **Project:** React, TypeScript and Vite, with the original checklist PDF included.
+- **Project:** React, TypeScript and Vite, with the original checklist PDF packaged losslessly in the source archive.
 - **Current deployment:** none. There is no live Lovable website URL yet.
 
 The first import attempted during setup stopped at Lovable's credit screen. That does not prevent changes to the GitHub codebase. Do not purchase credits or attempt repeated AI generations just to make routine code edits.
@@ -27,6 +27,8 @@ npm run check
 npm run dev
 ```
 
+`npm install` automatically runs `scripts/prepare-pdf.mjs` to restore the original PDF. The same restoration runs at the start of `npm run dev` and `npm run build`. It expands `assets/base-d2c-automation-checklist.pdf.br` into `public/resources/base-d2c-automation-checklist.pdf`, preserving the original document and SHA-256. The archive is 12,503,845 bytes and the restored PDF is 13,528,171 bytes. Node handles this during preparation; no extra package or browser-side decompression is needed.
+
 Review the landing page, assessment, results, thank-you page and mobile layout. The check command verifies tests and a production build; it does not confirm live CRM behaviour or email delivery.
 
 Configure the selected HubSpot form in `src/config.ts` only after the active form, exact fields, option values and consent requirements are verified. Keep `enabled: false` while those mappings are unresolved. Keep `deliveryEmailEnabled: false` until a real submission triggers the intended checklist email and the email is received.
@@ -35,9 +37,9 @@ Also supply the approved demo-booking URL. GTM is optional for the initial previ
 
 ## Step 2 — Prepare the source ZIP when Lovable is ready
 
-On the GitHub repository page, use **Code → Download ZIP**. Keep the source files, `package.json`, dependency lockfile and `public/resources/base-d2c-automation-checklist.pdf`.
+On the GitHub repository page, use **Code → Download ZIP**. Keep the source files, `package.json`, dependency lockfile, **`assets/base-d2c-automation-checklist.pdf.br`** and **`scripts/prepare-pdf.mjs`**. The source ZIP stores the PDF as a lossless archive to fit the connector's upload limit; the uncompressed PDF is generated during installation or the build.
 
-Do not include local `.env` files, private credentials, `node_modules/` or `dist/` build output. The supplied PDF belongs in the import so the download remains available on the eventual hosting domain.
+Do not include local `.env` files, private credentials, `node_modules/` or `dist/` build output. Preserve the PDF archive, restoration script and their package-script hooks during import so the original PDF is included in the deployed build.
 
 This is a preparatory step. It does not create or publish a website.
 
@@ -52,7 +54,7 @@ When the account can create/import a project:
 
 If Lovable still shows a credit requirement, stop at that screen. Continue development in GitHub; importing and publishing remain pending. A zero-credit import is not promised by this guide.
 
-Preserve the existing design and the Be Vietnam Pro / Mulish font pairing. Preserve the assessment data and scoring behaviour. Do not let the import replace working integration logic with simulated submissions, a new database or placeholder links.
+Preserve the existing design and the Be Vietnam Pro / Mulish font pairing. Preserve the assessment data and scoring behaviour. Preserve the PDF archive and preparation script, and ensure the imported build still restores the original PDF into its public assets. Do not let the import replace working integration logic with simulated submissions, a new database or placeholder links.
 
 ## Step 4 — Check the imported project before linking or publishing
 
@@ -67,7 +69,7 @@ Verify these routes in the Lovable preview:
 | `/thankyoupage2` | Legacy alias without relying on an old visitor's submission GUID |
 | `/resources/base-d2c-automation-checklist.pdf` | Original 12-page PDF opens/downloads |
 
-Confirm that direct page loads and refreshes work, not just navigation from the homepage. Keep the thank-you and results pages out of search indexing as configured by the app. Check the actual browser title, fonts, mobile sticky CTA, keyboard controls, loading states and errors.
+Confirm that direct page loads and refreshes work, not just navigation from the homepage. Confirm the imported production output contains `resources/base-d2c-automation-checklist.pdf` and that the download is the restored 13,528,171-byte original, not the `.br` archive. Keep the thank-you and results pages out of search indexing as configured by the app. Check the actual browser title, fonts, mobile sticky CTA, keyboard controls, loading states and errors.
 
 The original example thank-you link contained a personal `submissionGuid`. Do not hardcode that value, copy it to everyone, or treat a query parameter as proof of a successful submission.
 
@@ -89,7 +91,7 @@ Before campaign traffic starts, verify the final form submission in HubSpot, the
 
 ## PDF access
 
-The PDF request form is a marketing journey rather than an access-control system. The PDF is in a public repository and will be a public static resource. Opening its direct URL must not be described as a protected or authenticated download.
+The PDF request form is a marketing journey rather than an access-control system. The PDF's lossless source archive is in a public repository, and the restored PDF will be a public static resource. Opening its direct URL must not be described as a protected or authenticated download.
 
 ## Official references
 

@@ -16,7 +16,11 @@ A Base.com India landing page with two ways to use the original checklist: compl
 
 Internal page and PDF links use paths rather than a temporary hosting domain. The legacy path does not hardcode or trust a visitor's `submissionGuid`; opening a thank-you URL alone must not claim that a lead was submitted or an email sent.
 
-The original downloadable file is [public/resources/base-d2c-automation-checklist.pdf](public/resources/base-d2c-automation-checklist.pdf). Its deployed path will be `/resources/base-d2c-automation-checklist.pdf`.
+The original PDF is stored in GitHub as the lossless archive [assets/base-d2c-automation-checklist.pdf.br](assets/base-d2c-automation-checklist.pdf.br). This packaging keeps the upload within the connector's file-size limit; it does not change the document or reduce its quality.
+
+[scripts/prepare-pdf.mjs](scripts/prepare-pdf.mjs) restores the exact original PDF to `public/resources/base-d2c-automation-checklist.pdf` during `npm install` and at the start of development and production builds. The archive is **12,503,845 bytes**; the restored original is **13,528,171 bytes**, with its original SHA-256 unchanged. The script uses Node's built-in support, so there is no extra dependency and no decompression in a visitor's browser.
+
+The deployed download path remains `/resources/base-d2c-automation-checklist.pdf`.
 
 ## Current integration status
 
@@ -40,6 +44,7 @@ There are no simulated successful submissions. A disabled or failed form must no
 | [src/styles/brand.css](src/styles/brand.css) | Landing and thank-you page styling |
 | [src/data/checklist.ts](src/data/checklist.ts) | Assessment questions and source references |
 | [src/lib/scoring.ts](src/lib/scoring.ts) | Assessment scoring and recommendations |
+| [scripts/prepare-pdf.mjs](scripts/prepare-pdf.mjs) | Automatic restoration and verification of the original downloadable PDF |
 
 Keep all configuration in `src/config.ts` suitable for public browsers. **Never add a HubSpot private-app token, API secret or other credential to client code or this repository.** Public portal and form IDs can be configured after verification.
 
@@ -47,7 +52,7 @@ Keep all configuration in `src/config.ts` suitable for public browsers. **Never 
 
 For a technical contributor, use Node.js **22.12 or newer** and npm.
 
-1. Install the dependencies:
+1. Install the dependencies. The post-install step also restores the original PDF:
 
    ```bash
    npm install
@@ -65,7 +70,7 @@ For a technical contributor, use Node.js **22.12 or newer** and npm.
    npm run check
    ```
 
-`npm run check` runs the test suite followed by the TypeScript check and Vite build. It does not verify a live HubSpot account or email workflow. Build output is written to `dist/`; source files remain the material used for the eventual Lovable import.
+`npm run check` runs the test suite followed by the TypeScript check and Vite build. The build restores the PDF before producing the site. It does not verify a live HubSpot account or email workflow. Build output is written to `dist/`; source files, the PDF archive and the restoration script remain the material used for the eventual Lovable import.
 
 To preview a successful production build locally:
 
@@ -84,7 +89,7 @@ The next configuration step is to identify the **active India automation-checkli
 
 Update `src/config.ts` only after those details are known. Verify a real accepted submission in HubSpot and the matching confirmation/download flow before enabling the email claim. Add the approved demo link and, when needed, the GTM container separately.
 
-The form provides a lead-capture journey, **not secure access control for the PDF**. This repository and its PDF are public, and a static PDF URL can be opened directly.
+The form provides a lead-capture journey, **not secure access control for the PDF**. This repository and its losslessly packaged PDF are public, and the deployed static PDF URL can be opened directly.
 
 ## Publish on Lovable later
 
