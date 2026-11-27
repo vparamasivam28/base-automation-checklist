@@ -15,17 +15,21 @@ export const siteConfig = {
   publicSiteUrl: '',
 };
 
-/** Five checklist forms exist in the portal. Select the active one before enabling. */
+/** User-selected form: IN | LP Ads (published HubSpot form, EU account).
+ * Verify this form's fields, required options, conditional logic and consent before enabling.
+ */
 export const hubSpotConfig: HubSpotConfig = {
   enabled: false,
-  portalId: '',
-  formId: '',
+  portalId: '143484071',
+  formId: '0661c1c0-ea48-4cfa-a874-f7b63c09a129',
+  region: 'eu1',
   fields: {
+    // Provisional standard property names; not yet verified against IN | LP Ads.
     firstname: 'firstname',
     lastname: 'lastname',
     email: 'email',
     phone: 'phone',
     brand: 'company',
-    // Add the selected form's exact property names and option values before launch.
+    // Replace/complete mappings with the selected form's exact properties and option values.
   },
 };
