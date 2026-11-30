@@ -1,38 +1,338 @@
-type ThankYouPageProps = {
-  downloadUrl: string;
-  demoUrl: string;
-  confirmed: boolean;
-  deliveryEmailEnabled: boolean;
+import type { ReactNode } from 'react';
+
+type LandingPageProps = {
+  leadForm: ReactNode;
 };
 
-export default function ThankYouPage({ downloadUrl, demoUrl, confirmed, deliveryEmailEnabled }: ThankYouPageProps) {
-  return <div className="thank-you-page">
-    <section className="ty-hero" aria-labelledby="thank-you-title">
-      <div className="ty-wrap">
-        <div className="ty-status-icon" aria-hidden="true">
-          {confirmed ? <svg viewBox="0 0 32 32"><path d="m7 16 6 6L25 10" /></svg> : <svg viewBox="0 0 32 32"><path d="M10 7H6v22h20V7h-4M11 3h10v8H11zM11 17h10M11 23h7" /></svg>}
-        </div>
-        <p className="ty-eyebrow">{confirmed ? 'CHECKLIST REQUEST RECEIVED' : 'YOUR D2C AUTOMATION CHECKLIST'}</p>
-        <h1 id="thank-you-title">{confirmed ? <>You're one step closer to <span className="lp-highlight">smarter operations.</span></> : <>Your checklist is ready <span className="lp-highlight">when you are.</span></>}</h1>
-        <p className="ty-intro">{confirmed ? 'Thank you for requesting the D2C Automation Checklist. Download your copy below and find the manual work to tackle first.' : 'Request your free checklist to download all 47 automation opportunities, or work through the interactive audit online.'}</p>
-        {confirmed && deliveryEmailEnabled && <p className="ty-email-note">You can also check your inbox for the checklist email.</p>}
+const painPoints = [
+  ['Refreshing five seller panels', "just to see today's orders"],
+  ['Copy-pasting tracking numbers', 'and order statuses, one by one'],
+  ['Picking a courier', 'for every single order'],
+  ['Chasing pickups', 'that never showed up'],
+  ['Fixing overselling', "after the order's already placed"],
+  ['Running multi-warehouse logic', "from a spreadsheet, or someone's memory"],
+  ['Spotting COD and RTO losses', "after the margin's already gone"],
+  ['Finding out a listing went inactive', 'days after it happened'],
+];
 
-        <div className="ty-resource-card">
-          <div className="ty-resource-header"><div className="ty-document-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7" /></svg></div><div><h2>The D2C Automation Checklist</h2><p>47 automations · 12 pages · Free PDF</p></div></div>
-          {confirmed && downloadUrl ? <a className="brand-button ty-download" href={downloadUrl} download="Base-D2C-Automation-Checklist.pdf" data-track="pdf_download" data-location="thank_you">Download your checklist</a> : <a className="brand-button ty-download" href="/#get" data-track="pdf_request" data-location="thank_you">Get the free checklist</a>}
-          <div className="ty-next"><h3>Make it useful this week.</h3><ol>
-            <li><strong>Review it with your ops team.</strong><span>Work through the workflows that matter to your business.</span></li>
-            <li><strong>Mark what is still manual.</strong><span>Include the small tasks that quietly add up every day.</span></li>
-            <li><strong>Pick your first five fixes.</strong><span>Start with the work that takes the most time or affects your margin.</span></li>
-          </ol></div>
-          <a className="ty-assessment-link" href="/assessment" data-track="assessment_start" data-location="thank_you">Or get a personal breakdown with the interactive audit</a>
+const categories = [
+  {
+    title: 'Orders',
+    items: [
+      'Auto-fetch orders every 10–15 minutes',
+      'Detect RTD status on Amazon and Flipkart',
+      'Update order status across marketplaces',
+      'Route orders to the right warehouse',
+      'Assign couriers by region or weight',
+      'Assign AWBs automatically',
+    ],
+  },
+  {
+    title: 'Shipping and couriers',
+    items: [
+      'Print shipping labels using rules',
+      'Schedule courier pickups',
+      'Apply fixed packaging weights',
+      'Set pickup slots by region',
+    ],
+  },
+  {
+    title: 'Inventory and purchasing',
+    items: [
+      'Sync stock across Amazon, Flipkart and Shopify',
+      'Update inventory as stock comes in or goes out',
+      'Create purchase orders when stock runs low',
+      'Reserve stock for pending orders',
+      'Link delivery history to each product',
+    ],
+  },
+  {
+    title: 'Listings and channels',
+    items: [
+      'Pull listings from marketplaces',
+      'Map listings by SKU or barcode',
+      'Sync prices across marketplaces',
+      'Flag deactivated listings',
+      'Schedule offer file uploads for Myntra',
+    ],
+  },
+  {
+    title: 'Warehouses and routing',
+    items: [
+      'Set warehouse rules across shipping accounts',
+      'Use different workflows for Delhi and Mumbai',
+      'Pool inventory across warehouses',
+      'Set couriers by pickup address',
+    ],
+  },
+  {
+    title: 'Returns, COD and reporting',
+    items: [
+      'Spot patterns in returns',
+      'Flag shipping delays and RTOs',
+      'Review orders, returns and stock together',
+      'Create support tickets from errors',
+      'Confirm COD orders before pick-pack',
+    ],
+  },
+];
+
+const roles = [
+  ['Founders', 'See which recurring tasks are taking time away from growth.'],
+  ['Ops managers', 'Find the follow-ups and exceptions your team handles every day.'],
+  ['Marketplace teams', 'Review catalogue, order and dispatch work across channels.'],
+  ['Warehouse and fulfilment', 'Find the steps that slow down picking, packing and dispatch.'],
+  ['Inventory and procurement', 'Review stock visibility, reservations and reorder rules.'],
+  ['Multi-channel brands', 'Look for duplicate work across stores, marketplaces and couriers.'],
+];
+
+const faqs = [
+  [
+    'What do I get?',
+    'A free 12-page PDF with 47 e-commerce workflows to review with your team. Enter your work email and download it from the next page.',
+  ],
+  [
+    'Is this only for large brands?',
+    'Growing teams can use it to spot repetitive work before order volumes make it harder to fix.',
+  ],
+  [
+    'Is it only for marketplace sellers?',
+    'It covers marketplaces, your own Shopify or website store, quick commerce, couriers and warehouses.',
+  ],
+  [
+    'Do I need to use Base?',
+    'You can use the checklist with the tools you already have.',
+  ],
+  [
+    'How should I use it?',
+    'Review one section with your ops lead. Mark what your team still does manually, then pick the first five workflows you want to improve.',
+  ],
+];
+
+function ChecklistButton({
+  placement,
+  className = 'brand-button',
+}: {
+  placement: string;
+  className?: string;
+}) {
+  return (
+    <a
+      className={className}
+      href="#get"
+      data-track="pdf_request"
+      data-location={placement}
+    >
+      Get the free checklist
+    </a>
+  );
+}
+
+function ChecklistIllustration() {
+  const rows = [
+    ['Auto-fetch orders every 10–15 mins', true],
+    ['Auto-assign courier by region or weight', true],
+    ['Auto-sync inventory across channels', false],
+    ['Auto-schedule courier pickups', true],
+    ['Auto-generate POs on low stock', false],
+    ['Auto-flag deactivated listings', false],
+    ['Confirm COD orders before pick-pack', false],
+  ] as const;
+
+  return (
+    <div className="lp-stage" aria-hidden="true">
+      <div className="lp-sheet">
+        <div className="lp-sheet-top">
+          <div>
+            <small>The D2C ops</small>
+            <h3>Automation Checklist</h3>
+          </div>
+          <div className="lp-big"><span>47</span></div>
         </div>
+        {rows.map(([title, complete]) => (
+          <div
+            className={`lp-sheet-row${complete ? ' is-on' : ''}`}
+            key={title}
+          >
+            <div className="lp-check-box">{complete ? '✓' : ''}</div>
+            {title}
+          </div>
+        ))}
       </div>
-    </section>
-    <section className="ty-close" aria-labelledby="thank-you-next-title"><div className="ty-wrap">
-      <h2 id="thank-you-next-title">Ready to turn those ticks into automation?</h2>
-      <p>See how Base can help your team automate everyday e-commerce operations.</p>
-      {demoUrl ? <a className="brand-button brand-button-yellow" href={demoUrl} data-track="demo_click" data-location="thank_you">Book a free demo</a> : <a className="brand-button brand-button-yellow" href="/assessment" data-track="assessment_start" data-location="thank_you_closing">Find your automation priorities</a>}
-    </div></section>
-  </div>;
+      <div className="lp-chip lp-chip-one"><b />Orders pulled from 6 channels</div>
+      <div className="lp-chip lp-chip-two"><b />AWB auto-assigned</div>
+      <div className="lp-chip lp-chip-three"><b />Stock updated everywhere</div>
+    </div>
+  );
+}
+
+export default function LandingPage({ leadForm }: LandingPageProps) {
+  return (
+    <div className="landing-page">
+      <header className="lp-band lp-hero" id="top">
+        <div className="lp-wrap lp-hero-grid">
+          <div>
+            <div className="lp-pill">
+              <i aria-hidden="true">✓</i>Free checklist for Indian D2C brands
+            </div>
+            <h1>
+              Find the manual work that's{' '}
+              <span className="lp-highlight">quietly capping</span> your growth.
+            </h1>
+            <p className="lp-lede">
+              A 47-point automation checklist for brands selling on Amazon,
+              Flipkart, Myntra, Shopify and quick commerce. Tick what your team
+              still does by hand and decide what to automate first.
+            </p>
+            <div className="lp-actions"><ChecklistButton placement="hero" /></div>
+            <div className="lp-micro">
+              <span>47 automation opportunities</span>
+              <span>12-page PDF</span>
+              <span>No sales call needed</span>
+            </div>
+            <div className="lp-channels" aria-label="Sales channels and couriers covered">
+              {['Amazon', 'Flipkart', 'Myntra', 'Shopify', 'Nykaa', 'Meesho',
+                'Blinkit', 'Zepto', 'Shiprocket', 'Blue Dart'].map(channel => (
+                <span key={channel}>{channel}</span>
+              ))}
+            </div>
+          </div>
+          <ChecklistIllustration />
+        </div>
+      </header>
+
+      <section className="lp-trust" aria-label="Brands using Base">
+        <div className="lp-wrap lp-trust-grid">
+          <div className="lp-stat">
+            <strong>100+</strong>
+            <span>top Indian D2C brands run on Base, including BlueTea, Origami, Ramraj and Conceptkart</span>
+          </div>
+          <div className="lp-stat">
+            <strong>30,000+</strong>
+            <span>brands worldwide trust Base, 500+ of them in India</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-band lp-pain" aria-labelledby="pain-title">
+        <div className="lp-wrap">
+          <div className="lp-heading">
+            <h2 id="pain-title">If this sounds like your Monday, this checklist is for you.</h2>
+          </div>
+          <div className="lp-pain-grid">
+            {painPoints.map(([title, detail]) => (
+              <div className="lp-pain-card" key={title}>
+                <div className="lp-x" aria-hidden="true">✕</div>
+                <p>{title}<small>{detail}</small></p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-band" id="inside" aria-labelledby="inside-title">
+        <div className="lp-wrap">
+          <div className="lp-heading">
+            <h2 id="inside-title">
+              47 automations, grouped by{' '}
+              <span className="lp-blue">where ops breaks first.</span>
+            </h2>
+            <p>Here’s a sample of the workflows inside the PDF.</p>
+          </div>
+          <div className="lp-category-grid">
+            {categories.map(category => (
+              <article className="lp-category-card" key={category.title}>
+                <h3>{category.title}</h3>
+                <ul>{category.items.map(item => <li key={item}>{item}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+          <div className="lp-centre"><ChecklistButton placement="categories" /></div>
+        </div>
+      </section>
+
+      <section className="lp-band lp-steps" aria-labelledby="steps-title">
+        <div className="lp-wrap">
+          <div className="lp-heading">
+            <h2 id="steps-title">How to use the checklist</h2>
+          </div>
+          <div className="lp-step-grid">
+            <div className="lp-step">
+              <div className="lp-step-number">1</div>
+              <h3>Download your copy</h3>
+              <p>Enter your work email below to get the 12-page PDF.</p>
+            </div>
+            <div className="lp-step">
+              <div className="lp-step-number">2</div>
+              <h3>Tick what’s still manual</h3>
+              <p>Go through the workflows with the person who runs your operations.</p>
+            </div>
+            <div className="lp-step">
+              <div className="lp-step-number">3</div>
+              <h3>Pick your first five fixes</h3>
+              <p>Start with the tasks that cost your team the most time or margin.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-band" aria-labelledby="roles-title">
+        <div className="lp-wrap">
+          <div className="lp-heading">
+            <h2 id="roles-title">Built for the people who run D2C operations.</h2>
+          </div>
+          <div className="lp-role-grid">
+            {roles.map(([title, description]) => (
+              <article className="lp-role" key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-band lp-form-band" id="get" aria-labelledby="get-title">
+        <div className="lp-wrap lp-form-grid">
+          <div>
+            <h2 id="get-title">Get your free checklist.</h2>
+            <p className="lp-lede lp-form-lede">
+              Enter your work email to download your copy on the next page.
+            </p>
+            <ul className="lp-benefits">
+              <li>47 automation opportunities in a 12-page PDF</li>
+              <li>Built around Indian marketplaces, couriers and quick commerce</li>
+              <li>Ready to review with your ops team</li>
+            </ul>
+          </div>
+          <div className="lp-form-slot">{leadForm}</div>
+        </div>
+      </section>
+
+      <section className="lp-band lp-faq" aria-labelledby="faq-title">
+        <div className="lp-wrap">
+          <div className="lp-heading"><h2 id="faq-title">Questions, answered.</h2></div>
+          {faqs.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="lp-band lp-close" aria-labelledby="close-title">
+        <div className="lp-wrap">
+          <h2 id="close-title">The checklist is free.<br />The hours you get back <span>add up.</span></h2>
+          <div className="lp-actions lp-actions-centred">
+            <ChecklistButton placement="closing" className="brand-button brand-button-yellow" />
+          </div>
+        </div>
+      </section>
+
+      <div className="lp-mobile-sticky">
+        <ChecklistButton placement="mobile_sticky" />
+      </div>
+    </div>
+  );
 }
