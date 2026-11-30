@@ -26,7 +26,7 @@ The deployed download path remains `/resources/base-d2c-automation-checklist.pdf
 
 | Integration | Status and remaining work |
 | --- | --- |
-| HubSpot lead capture | User-selected form: **IN \| LP Ads**. Disabled until its field mappings, conditional logic and consent requirements are verified |
+| HubSpot lead capture | User-selected form: **IN \| LP Ads**. Embedded on the landing and results pages |
 | Checklist email | `deliveryEmailEnabled` is `false` until the selected HubSpot workflow passes an end-to-end check |
 | Demo booking | Link is blank until the approved India booking URL is supplied |
 | Google Tag Manager | Container ID is blank; add the approved container when tracking is ready |
@@ -38,7 +38,7 @@ There are no simulated successful submissions. A disabled or failed form must no
 
 | File | Edit here for |
 | --- | --- |
-| [src/config.ts](src/config.ts) | PDF path, booking link, HubSpot form configuration, GTM and the eventual website URL |
+| [src/config.ts](src/config.ts) | PDF path, booking link, GTM and the eventual website URL |
 | [src/pages/LandingPage.tsx](src/pages/LandingPage.tsx) | Landing-page content and section structure |
 | [src/pages/ThankYouPage.tsx](src/pages/ThankYouPage.tsx) | Confirmation and download-page content |
 | [src/styles/brand.css](src/styles/brand.css) | Landing and thank-you page styling |
@@ -82,14 +82,7 @@ npm run preview
 
 The user selected the published HubSpot form **IN | LP Ads**: [open the selected form editor](https://app-eu1.hubspot.com/forms/143484071/new-editor/0661c1c0-ea48-4cfa-a874-f7b63c09a129?panel=logicWidget&tab=logicWidget). Verified metadata identifies portal `143484071`, form ID `0661c1c0-ea48-4cfa-a874-f7b63c09a129`, type `HUBSPOT`, and region `eu1`.
 
-The form selection is now recorded; the next step is to verify this form's mappings and behaviour before enabling submission:
-
-- Exact property names for name, email, phone, brand, order-volume band and selected sales channels.
-- Exact stored option values for dropdown and multiple-choice fields; display labels alone are not sufficient.
-- Required fields, conditional form logic and the approved consent/subscription configuration.
-- The workflow that should send the checklist, if email delivery is intended.
-
-Complete the mappings in `src/config.ts` only after those details are known, and keep `enabled: false` until they are verified. The published status does not establish that this was the original Landingi embed or that a checklist email workflow is connected. Verify a real accepted submission in HubSpot and the matching confirmation/download flow before enabling the email claim. Add the approved demo link and, when needed, the GTM container separately.
+The published form runs in `public/checklist-form.html` and supplies its own fields, conditional steps and consent. Confirm each journey with an approved test contact on the deployment before campaign launch. Checklist email delivery requires separate workflow verification.
 
 The form provides a lead-capture journey, **not secure access control for the PDF**. This repository and its losslessly packaged PDF are public, and the deployed static PDF URL can be opened directly.
 

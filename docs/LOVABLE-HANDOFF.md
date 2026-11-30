@@ -33,7 +33,7 @@ Review the landing page, assessment, results, thank-you page and mobile layout. 
 
 The user-selected HubSpot form is **IN | LP Ads**, a published `HUBSPOT` form in portal `143484071`, region `eu1`, with ID `0661c1c0-ea48-4cfa-a874-f7b63c09a129`. [Open its editor](https://app-eu1.hubspot.com/forms/143484071/new-editor/0661c1c0-ea48-4cfa-a874-f7b63c09a129?panel=logicWidget&tab=logicWidget).
 
-The form IDs are recorded in `src/config.ts`; verify the selected form's exact fields, stored option values, required fields, conditional logic and consent requirements before completing its mappings. Keep `enabled: false` while those details are unresolved. Published status does not verify the original Landingi embed or checklist delivery. Keep `deliveryEmailEnabled: false` until a real submission triggers the intended checklist email and the email is received.
+The native embed in `public/checklist-form.html` uses the published form and its conditional fields. Verify one approved submission for each journey in the hosted preview, including the post-submit destination and CRM record. Keep the email claim disabled until delivery is confirmed.
 
 Also supply the approved demo-booking URL. GTM is optional for the initial preview; leave its ID blank until the correct container is known. Never add private API tokens to client configuration.
 

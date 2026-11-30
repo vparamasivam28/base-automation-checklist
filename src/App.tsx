@@ -4,7 +4,7 @@ import AssessmentPage from './pages/AssessmentPage';
 import ResultsPage from './pages/ResultsPage';
 import ThankYouPage from './pages/ThankYouPage';
 import LeadForm from './components/LeadForm';
-import { hubSpotConfig, siteConfig } from './config';
+import { siteConfig } from './config';
 import { hasSubmission, loadProgress, rememberSubmission } from './lib/assessmentStorage';
 import { scoreAssessment } from './lib/scoring';
 import type { Answers } from './lib/scoring';
@@ -80,17 +80,8 @@ export default function App() {
   }
 
   const form = (intent: 'pdf' | 'assessment') => <LeadForm
-    config={hubSpotConfig}
     intent={intent}
     onSuccess={() => success(intent)}
-    privacyUrl={siteConfig.privacyUrl}
-    assessmentSummary={intent === 'assessment' ? {
-      assessment_score: report.score ?? '',
-      answered_count: report.answered,
-      applicable_count: report.applicable,
-      weakest_category: [...report.categories].filter(group => group.score !== null).sort((a, b) => (a.score || 0) - (b.score || 0))[0]?.title || '',
-      top_recommendation: report.topRecommendations[0]?.title || '',
-    } : undefined}
   />;
 
   return <>

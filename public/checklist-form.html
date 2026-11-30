@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Base.com checklist request</title>
+  <style>body { margin: 0; } .hs-form-frame { width: 100%; }</style>
+</head>
+<body>
+  <div class="hs-form-frame" data-region="eu1" data-form-id="0661c1c0-ea48-4cfa-a874-f7b63c09a129" data-portal-id="143484071"></div>
+  <script>
+    const frame = document.querySelector('.hs-form-frame');
+    const send = (type, height) => parent.postMessage({ channel: 'checklist-form', type, height }, location.origin);
+    for (const [event, type] of [['on-ready', 'ready'], ['on-submission:success', 'accepted']]) {
+      window.addEventListener('hs-form-event:' + event, e => {
+        if (e.detail?.formId === frame.dataset.formId) send(type);
+      });
+    }
+    new ResizeObserver(() => send('resize', Math.ceil(frame.getBoundingClientRect().height))).observe(frame);
+  </script>
+  <script src="https://js-eu1.hsforms.net/forms/embed/143484071.js" defer onerror="send('error')"></script>
+</body>
+</html>
