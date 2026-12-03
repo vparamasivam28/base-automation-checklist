@@ -4,15 +4,13 @@ type LandingPageProps = {
   leadForm: ReactNode;
 };
 
-const painPoints = [
-  ['Refreshing five seller panels', "just to see today's orders"],
-  ['Copy-pasting tracking numbers', 'and order statuses, one by one'],
-  ['Picking a courier', 'for every single order'],
-  ['Chasing pickups', 'that never showed up'],
-  ['Fixing overselling', "after the order's already placed"],
-  ['Running multi-warehouse logic', "from a spreadsheet, or someone's memory"],
-  ['Spotting COD and RTO losses', "after the margin's already gone"],
-  ['Finding out a listing went inactive', 'days after it happened'],
+const workflowComparisons = [
+  { before: 'Refreshing five seller panels for today’s orders', after: 'Orders from connected channels in one dashboard' },
+  { before: 'Copy-pasting AWBs one by one', after: 'Generate and assign AWBs with automation' },
+  { before: 'Picking a courier for every order', after: 'Apply courier selection rules by region or weight' },
+  { before: 'Chasing courier pickups', after: 'Schedule pickups and track shipment status' },
+  { before: 'Fixing oversells after orders are placed', after: 'Sync stock across connected sales channels' },
+  { before: 'Finding RTO issues after margins take a hit', after: 'Monitor returns and RTO patterns in reports' },
 ];
 
 const categories = [
@@ -217,16 +215,32 @@ export default function LandingPage({ leadForm }: LandingPageProps) {
       <section className="lp-band lp-pain" aria-labelledby="pain-title">
         <div className="lp-wrap">
           <div className="lp-heading">
-            <h2 id="pain-title">If this sounds like your Monday, this checklist is for you.</h2>
+            <h2 id="pain-title">Your team wasn’t hired to copy, paste and chase orders.</h2>
+            <p>See the manual work you could replace with connected workflows.</p>
           </div>
-          <div className="lp-pain-grid">
-            {painPoints.map(([title, detail]) => (
-              <div className="lp-pain-card" key={title}>
-                <div className="lp-x" aria-hidden="true">✕</div>
-                <p>{title}<small>{detail}</small></p>
+          <div className="lp-comparison" aria-label="Manual work compared with automation opportunities">
+            <div className="lp-comparison-headings" aria-hidden="true">
+              <span>Without Base</span>
+              <span>With Base</span>
+            </div>
+            {workflowComparisons.map(({ before, after }) => (
+              <div className="lp-comparison-pair" key={before}>
+                <div className="lp-comparison-cell lp-comparison-before">
+                  <span className="lp-comparison-mobile-label">Without Base</span>
+                  <span className="lp-comparison-icon" aria-hidden="true">×</span>
+                  <p>{before}</p>
+                </div>
+                <div className="lp-comparison-cell lp-comparison-after">
+                  <span className="lp-comparison-mobile-label">With Base</span>
+                  <span className="lp-comparison-icon" aria-hidden="true">✓</span>
+                  <p>{after}</p>
+                </div>
               </div>
             ))}
           </div>
+          <p className="lp-comparison-note">
+            Automation options depend on your connected channels, carriers and configured workflows.
+          </p>
         </div>
       </section>
 
